@@ -1,7 +1,7 @@
 # Architecture
 
-This document describes the intended design of `code_ai`. It evolves with each
-implementation phase; anything marked *planned* is not implemented yet.
+This document describes the design of `code_ai` as implemented. It is intended
+for contributors and for readers who want to understand the agent internals.
 
 ## Principles
 
@@ -173,7 +173,7 @@ type AgentEvent =
       usage?: Usage; messages: readonly Message[]; turns: number };
 ```
 
-Phase 3 behaviour (unchanged in Phase 4; later phases add more tools):
+Loop behaviour:
 
 - The loop keeps a private, append-only copy of the supplied history and sends a
   snapshot to each provider call.
@@ -366,7 +366,7 @@ and never fall through to another provider.
 
 ## Turn loop
 
-The loop implemented in Phase 3, with the Phase 4 tool registry plugged in:
+Turn flow:
 
 ```text
 validate history and turn budget
@@ -475,9 +475,12 @@ created:
 3. Environment variables, including a project `.env`
 
 Later layers win field by field. `.env` is applied to the environment only for
-keys that are not already set, so the shell always wins. Settings are validated
-strictly: unknown keys, wrong types, unknown providers, non-positive token/turn
-limits, and temperatures outside `0..2` fail with exit code `2`.
+keys that are not already set, so the shell always wins. The parser supports
+`KEY=value`, optional `export`, `#` comments, and single- or double-quoted values
+(with `\n`, `\r`, `\t`, and `\"` escapes in double quotes); it performs no
+variable expansion and skips malformed lines. Settings are validated strictly:
+unknown keys, wrong types, unknown providers, non-positive token/turn limits, and
+temperatures outside `0..2` fail with exit code `2`.
 
 ```ts
 interface Settings {
@@ -628,3 +631,7 @@ unknown ids).
 - `main()` tests cover interactive/print dispatch, auto-session behaviour, and
   non-TTY rejection for `--tui`, using injected REPL IO and TUI streams.
 - A `smoke` script exercises a real provider when an API key is present.
+
+Biome is pinned to `2.5.15` because newer 2.6.x binaries are blocked by an
+Application Control policy on the development machine. The configuration is
+forward-compatible; bump the pin on unrestricted systems.
