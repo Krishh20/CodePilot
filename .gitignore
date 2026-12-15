@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local agent state (config, sessions, logs)
+.code_ai/
+
+# Logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors and IDE state
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Package and temp artifacts
+*.tgz
+*.tmp
+*.orig
+*.rej
