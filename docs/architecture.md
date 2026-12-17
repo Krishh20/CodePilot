@@ -16,7 +16,7 @@ for contributors and for readers who want to understand the agent internals
 5. **Cancellation is a first-class input.** Every provider call and tool
    execution accepts an `AbortSignal`.
 6. **No hidden magic.** Explicit event types, explicit permission decisions,
-   explicit errors.
+   explicit errors
 
 ## Layers
 
