@@ -317,6 +317,4 @@ cli/args ──► runtime ──► config, provider, tools, prompt, session
 
 Full design notes: [`docs/architecture.md`](docs/architecture.md).
 
-## License
 
-Private and unlicensed until the project owner chooses a license.
