@@ -1,7 +1,7 @@
 # Architecture
 
 This document describes the design of `code_ai` as implemented. It is intended
-for contributors and for readers who want to understand the agent internals.
+for contributors and for readers who want to understand the agent internals
 
 ## Principles
 
