@@ -634,4 +634,4 @@ unknown ids).
 
 Biome is pinned to `2.5.15` because newer 2.6.x binaries are blocked by an
 Application Control policy on the development machine. The configuration is
-forward-compatible; bump the pin on unrestricted systems.
+forward-compatible; bump the pin on unrestricted systems
